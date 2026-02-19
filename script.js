@@ -100,3 +100,66 @@ window.cambiarFoto = function(idProducto, direccion, evento) {
 
 // Arrancamos el programa
 renderizarProductos(baseDatosTenis);
+// --- LÓGICA DE MULTIMARCA Y COLORES ---
+
+// 1. Diccionario de colores para cada marca
+const estilosMarcas = {
+    nike: {
+        colorHeader: '#000000', // Encabezado negro
+        colorFondo: '#f4f4f4',  // Fondo gris muy claro
+        colorTextoLogo: '#ffffff' // Letras blancas
+    },
+    adidas: {
+        colorHeader: '#0051ba', // Encabezado azul Adidas
+        colorFondo: '#e8f0fe',  // Fondo azul muy clarito
+        colorTextoLogo: '#ffffff'
+    },
+    puma: {
+        colorHeader: '#e00000', // Encabezado rojo Puma
+        colorFondo: '#fde8e8',  // Fondo rojo muy clarito
+        colorTextoLogo: '#ffffff'
+    },
+    inicio: {
+        colorHeader: '#ffe600', // Amarillo Mercado Libre original
+        colorFondo: '#ebebeb',
+        colorTextoLogo: '#2d3277'
+    }
+};
+
+// 2. Función que se ejecuta al hacer clic en una marca
+function irAMarca(marcaSeleccionada) {
+    // A. Ocultar menú de marcas y mostrar catálogo
+    document.getElementById('pantalla-marcas').style.display = 'none';
+    document.getElementById('pantalla-catalogo').style.display = 'grid'; // 'grid' porque así lo diseñamos en CSS
+    document.getElementById('btn-volver').style.display = 'block';
+
+    // B. Cambiar los colores de la página (Variables CSS)
+    const root = document.documentElement;
+    const estilo = estilosMarcas[marcaSeleccionada];
+    
+    root.style.setProperty('--amarillo-meli', estilo.colorHeader);
+    root.style.setProperty('--fondo-gris', estilo.colorFondo);
+    document.querySelector('.logo').style.color = estilo.colorTextoLogo;
+
+    // C. Filtrar la base de datos para mostrar SOLO los tenis de esa marca
+    const tenisFiltrados = baseDatosTenis.filter(producto => producto.marca === marcaSeleccionada);
+    
+    // Volvemos a usar la función que ya tenías para pintar las tarjetas, pero solo con los filtrados
+    renderizarProductos(tenisFiltrados);
+}
+
+// 3. Función para regresar al menú principal
+window.volverAlInicio = function() {
+    // A. Mostrar menú, ocultar catálogo
+    document.getElementById('pantalla-marcas').style.display = 'block';
+    document.getElementById('pantalla-catalogo').style.display = 'none';
+    document.getElementById('btn-volver').style.display = 'none';
+
+    // B. Restaurar colores originales
+    const root = document.documentElement;
+    const estilo = estilosMarcas.inicio;
+    
+    root.style.setProperty('--amarillo-meli', estilo.colorHeader);
+    root.style.setProperty('--fondo-gris', estilo.colorFondo);
+    document.querySelector('.logo').style.color = estilo.colorTextoLogo;
+};

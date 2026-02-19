@@ -222,3 +222,31 @@ header {
 
 .carousel-btn.prev { left: 10px; }
 .carousel-btn.next { right: 10px; }
+.brand-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 40px;
+    padding: 0 20px;
+}
+
+.brand-btn {
+    width: 200px;
+    height: 150px;
+    font-size: 24px;
+    font-weight: bold;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.brand-btn:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 15px rgba(0,0,0,0.2);
+}
+
+.btn-nike { background-color: #000000; color: #ffffff; }
+.btn-adidas { background-color: #0051ba; color: #ffffff; }
+.btn-puma { background-color: #e00000; color: #ffffff; }

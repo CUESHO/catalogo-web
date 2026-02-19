@@ -8,8 +8,9 @@
 </head>
 <body>
 
-    <header>
+   <header>
         <div class="header-container">
+            <button id="btn-volver" onclick="volverAlInicio()" style="display: none; cursor: pointer; padding: 5px 10px;">⬅ Volver</button>
             <a href="#" class="logo">TeniStore</a>
             <div class="search-bar">
                 <input type="text" placeholder="Buscar marcas y modelos...">
@@ -17,44 +18,24 @@
         </div>
     </header>
 
-    <main class="main-container">
-        
-        <aside class="sidebar">
-            <h2>Tenis</h2>
-            
-            <div class="filter-group">
-                <h3>Marca</h3>
-                <ul>
-                    <li>Nike (120)</li>
-                    <li>Adidas (95)</li>
-                    <li>Puma (45)</li>
-                    <li>Vans (30)</li>
-                </ul>
-            </div>
-
-            <div class="filter-group">
-                <h3>Talla (MX)</h3>
-                <ul>
-                    <li>25.0</li>
-                    <li>26.0</li>
-                    <li>27.5</li>
-                    <li>28.0</li>
-                </ul>
-            </div>
-
-            <div class="filter-group">
-                <h3>Precio</h3>
-                <ul>
-                    <li>Hasta $1,000</li>
-                    <li>$1,000 a $2,500</li>
-                    <li>Más de $2,500</li>
-                </ul>
-            </div>
-        </aside>
-
-       <section class="products-grid" id="catalogo-productos">
+    <section id="pantalla-marcas" class="brand-menu-container">
+        <h2 style="text-align: center; margin-top: 40px; font-size: 28px;">¿Qué marca buscas hoy?</h2>
+        <div class="brand-grid">
+            <button class="brand-btn btn-nike" onclick="irAMarca('nike')">NIKE</button>
+            <button class="brand-btn btn-adidas" onclick="irAMarca('adidas')">ADIDAS</button>
+            <button class="brand-btn btn-puma" onclick="irAMarca('puma')">PUMA</button>
+        </div>
     </section>
+
+    <main class="main-container" id="pantalla-catalogo" style="display: none;">
+        <aside class="sidebar">
+            <h2>Filtros</h2>
+            </aside>
+
+        <section class="products-grid" id="catalogo-productos">
+        </section>
     </main>
-<script src="script.js"></script>
+
+    <script src="script.js"></script>
 </body>
 </html>
