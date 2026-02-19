@@ -18,22 +18,27 @@
         </div>
     </header>
 
-    <section id="pantalla-marcas" class="brand-menu-container">
-        <h2 style="text-align: center; margin-top: 40px; font-size: 28px;">¿Qué marca buscas hoy?</h2>
-        <div class="brand-grid">
-            <button class="brand-btn btn-nike" onclick="irAMarca('nike')">NIKE</button>
-            <button class="brand-btn btn-adidas" onclick="irAMarca('adidas')">ADIDAS</button>
-            <button class="brand-btn btn-puma" onclick="irAMarca('puma')">PUMA</button>
+<section id="pantalla-marcas" class="triptico-container">
+        
+        <div class="marca-columna" style="background-image: url('https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1000&auto=format&fit=crop');" onclick="irAMarca('nike')">
+            <div class="overlay">
+                <h2>NIKE</h2>
+            </div>
         </div>
+
+        <div class="marca-columna" style="background-image: url('https://images.unsplash.com/photo-1518002171953-a080ee817e1f?q=80&w=1000&auto=format&fit=crop');" onclick="irAMarca('adidas')">
+            <div class="overlay">
+                <h2>ADIDAS</h2>
+            </div>
+        </div>
+
+        <div class="marca-columna" style="background-image: url('https://images.unsplash.com/photo-1608231387042-66d1773070a5?q=80&w=1000&auto=format&fit=crop');" onclick="irAMarca('puma')">
+            <div class="overlay">
+                <h2>PUMA</h2>
+            </div>
+        </div>
+
     </section>
-
-    <main class="main-container" id="pantalla-catalogo" style="display: none;">
-        <aside class="sidebar">
-            <h2>Filtros</h2>
-            </aside>
-
-        <section class="products-grid" id="catalogo-productos">
-        </section>
     </main>
 
     <script src="script.js"></script>
