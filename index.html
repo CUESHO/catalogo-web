@@ -8,7 +8,7 @@
 </head>
 <body>
 
-   <header>
+    <header>
         <div class="header-container">
             <button id="btn-volver" onclick="volverAlInicio()" style="display: none; cursor: pointer; padding: 5px 10px;">⬅ Volver</button>
             <a href="#" class="logo">TeniStore</a>
@@ -18,7 +18,7 @@
         </div>
     </header>
 
-<section id="pantalla-marcas" class="triptico-container">
+    <section id="pantalla-marcas" class="triptico-container">
         
         <div class="marca-columna" style="background-image: url('https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1000&auto=format&fit=crop');" onclick="irAMarca('nike')">
             <div class="overlay">
@@ -39,6 +39,26 @@
         </div>
 
     </section>
+
+    <main class="main-container" id="pantalla-catalogo" style="display: none;">
+        
+        <aside class="sidebar">
+            <h2>Tenis</h2>
+            
+            <div class="filter-group">
+                <h3>Marca</h3>
+                <ul>
+                    <li class="filtro-marca" data-target="todas">Todas las marcas</li>
+                    <li class="filtro-marca" data-target="nike">Nike</li>
+                    <li class="filtro-marca" data-target="adidas">Adidas</li>
+                    <li class="filtro-marca" data-target="puma">Puma</li>
+                </ul>
+            </div>
+        </aside>
+
+        <section class="products-grid" id="catalogo-productos">
+        </section>
+
     </main>
 
     <script src="script.js"></script>
