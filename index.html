@@ -11,55 +11,58 @@
     <header>
         <div class="header-container">
             <button id="btn-volver" onclick="volverAlInicio()" style="display: none; cursor: pointer; padding: 5px 10px;">⬅ Volver</button>
-            <a href="#" class="logo">TeniStore</a>
+            <a href="#" class="logo" onclick="volverAlInicio(); event.preventDefault();">TeniStore</a>
+            
             <div class="search-bar">
-                <input type="text" placeholder="Buscar marcas y modelos...">
+                <input type="text" id="buscador-input" placeholder="Buscar marcas, modelos o colores...">
+            </div>
+
+            <div class="cart-icon" onclick="toggleCarrito()">
+                🛒 <span id="cart-count">0</span>
             </div>
         </div>
     </header>
 
     <section id="pantalla-marcas" class="triptico-container">
-        
-        <div class="marca-columna" style="background-image: url('https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1000&auto=format&fit=crop');" onclick="irAMarca('nike')">
-            <div class="overlay">
-                <h2>NIKE</h2>
-            </div>
+        <div class="marca-columna" style="background-image: url('https://imgs.search.brave.com/sz7q8JCuwdvuiqfsq9HjBA8St4D1dpzp6dFcA0sZ7Eo/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pLnBp/bmltZy5jb20vb3Jp/Z2luYWxzLzU3LzA5/LzNmLzU3MDkzZmM3/NzAyZGQzZDAxNTRj/ZjY3MjhhNGFmYWM2/LmpwZw');" onclick="irAMarca('nike')">
+            <div class="overlay"><h2>NIKE</h2></div>
         </div>
-
-        <div class="marca-columna" style="background-image: url('https://images.unsplash.com/photo-1518002171953-a080ee817e1f?q=80&w=1000&auto=format&fit=crop');" onclick="irAMarca('adidas')">
-            <div class="overlay">
-                <h2>ADIDAS</h2>
-            </div>
+        <div class="marca-columna" style="background-image: url('https://imgs.search.brave.com/ROwhsdm9PH-AAJ4RPkwSsZsdjoEmJFjDe5Faf_5tJws/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9kcGp5/ZTJ3azlnaTV6LmNs/b3VkZnJvbnQubmV0/L3djc3N0b3JlL0Rw/b3J0ZW5pc1N0b3Jl/ZnJvbnRBc3NldFN0/b3JlL0ltZy9CYW5u/ZXJzLzIwMjUvZGlj/aWVtYnJlL0FELUhP/T1BTL21vYmlsZS1B/RC1ob29wcy1kcG9y/dGVuaXMud2VicA');" onclick="irAMarca('adidas')">
+            <div class="overlay"><h2>ADIDAS</h2></div>
         </div>
-
-        <div class="marca-columna" style="background-image: url('https://images.unsplash.com/photo-1608231387042-66d1773070a5?q=80&w=1000&auto=format&fit=crop');" onclick="irAMarca('puma')">
-            <div class="overlay">
-                <h2>PUMA</h2>
-            </div>
+        <div class="marca-columna" style="background-image: url('https://imgs.search.brave.com/lgGqZrPyYinQZ-_o6xvQnUAibA_Yam6YpdXMF0jgBY4/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pLnBp/bmltZy5jb20vb3Jp/Z2luYWxzLzA4Lzgw/LzZiLzA4ODA2Yjk4/YWZmZjUyMWY3M2Qy/MzU4ZTNjY2JlMTJk/LmpwZw');" onclick="irAMarca('puma')">
+            <div class="overlay"><h2>PUMA</h2></div>
         </div>
-
     </section>
 
     <main class="main-container" id="pantalla-catalogo" style="display: none;">
-        
         <aside class="sidebar">
-            <h2>Tenis</h2>
-            
+            <h2>Filtros</h2>
             <div class="filter-group">
                 <h3>Marca</h3>
                 <ul>
-                    <li class="filtro-marca" data-target="todas">Todas las marcas</li>
-                    <li class="filtro-marca" data-target="nike">Nike</li>
-                    <li class="filtro-marca" data-target="adidas">Adidas</li>
-                    <li class="filtro-marca" data-target="puma">Puma</li>
+                    <li class="filtro-marca" onclick="irAMarca('nike')">Nike</li>
+                    <li class="filtro-marca" onclick="irAMarca('adidas')">Adidas</li>
+                    <li class="filtro-marca" onclick="irAMarca('puma')">Puma</li>
                 </ul>
             </div>
         </aside>
 
         <section class="products-grid" id="catalogo-productos">
         </section>
-
     </main>
+
+    <div id="carrito-modal" class="carrito-oculto">
+        <div class="carrito-header">
+            <h3>Tu Carrito</h3>
+            <button onclick="toggleCarrito()" style="cursor: pointer; border: none; background: none; font-size: 18px;">❌</button>
+        </div>
+        <div id="carrito-items">
+            </div>
+        <div class="carrito-total">
+            Total: $<span id="carrito-total-precio">0</span>
+        </div>
+    </div>
 
     <script src="script.js"></script>
 </body>

@@ -1,11 +1,10 @@
 :root {
-    --amarillo-meli: #000000;
+    --amarillo-meli: #000000; /* Fondo negro por defecto */
     --fondo-gris: #ebebeb;
-    --texto-principal: #ffffff;
-    --verde-envio: #65dcf1;
+    --texto-principal: #333333;
+    --verde-envio: #00a650;
     --azul-link: #3483fa;
 }
-
 
 * {
     margin: 0;
@@ -19,13 +18,16 @@ body {
     color: var(--texto-principal);
 }
 
-
+/* Encabezado y Buscador */
 header {
     background-color: var(--amarillo-meli);
     padding: 15px 20px;
     display: flex;
     justify-content: center;
     box-shadow: 0 1px 1px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 50;
 }
 
 .header-container {
@@ -58,7 +60,47 @@ header {
     outline: none;
 }
 
+/* Tríptico de Marcas */
+.triptico-container {
+    display: flex;
+    width: 100%;
+    height: calc(100vh - 70px); 
+    overflow: hidden;
+}
 
+.marca-columna {
+    flex: 1;
+    background-size: cover;
+    background-position: center;
+    cursor: pointer;
+    position: relative;
+    transition: flex 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.marca-columna:hover { flex: 1.5; }
+
+.overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.6); 
+    display: flex;
+    align-items: center; justify-content: center;
+    transition: background-color 0.4s ease;
+}
+
+.marca-columna:hover .overlay { background-color: rgba(0, 0, 0, 0.2); }
+
+.overlay h2 {
+    color: white;
+    font-size: 50px;
+    font-weight: bold;
+    letter-spacing: 8px;
+    text-shadow: 2px 4px 10px rgba(0,0,0,0.8);
+    margin: 0;
+    pointer-events: none;
+}
+
+/* Contenedor Principal (Catálogo) */
 .main-container {
     max-width: 1200px;
     margin: 20px auto;
@@ -68,37 +110,12 @@ header {
     padding: 0 20px;
 }
 
-
-.sidebar h2 {
-    font-size: 18px;
-    margin-bottom: 15px;
-}
-
-.filter-group {
-    margin-bottom: 20px;
-}
-
-.filter-group h3 {
-    font-size: 14px;
-    margin-bottom: 10px;
-    color: #666;
-}
-
-.filter-group ul {
-    list-style: none;
-}
-
-.filter-group ul li {
-    margin-bottom: 8px;
-    font-size: 14px;
-    color: #333;
-    cursor: pointer;
-}
-
-.filter-group ul li:hover {
-    color: var(--azul-link);
-}
-
+.sidebar h2 { font-size: 18px; margin-bottom: 15px; }
+.filter-group { margin-bottom: 20px; }
+.filter-group h3 { font-size: 14px; margin-bottom: 10px; color: #666; }
+.filter-group ul { list-style: none; }
+.filter-group ul li { margin-bottom: 8px; font-size: 14px; color: #333; cursor: pointer; }
+.filter-group ul li:hover { color: var(--azul-link); }
 
 .products-grid {
     display: grid;
@@ -106,79 +123,20 @@ header {
     gap: 15px;
 }
 
-
+/* Tarjetas de Producto */
 .product-card {
     background-color: white;
     border-radius: 4px;
     overflow: hidden;
     box-shadow: 0 1px 1px 0 rgba(0,0,0,.1);
     transition: box-shadow 0.2s;
-    cursor: pointer;
-    text-decoration: none;
-    color: inherit;
     display: flex;
     flex-direction: column;
 }
 
-.product-card:hover {
-    box-shadow: 0 4px 8px 0 rgba(0,0,0,.2);
-}
+.product-card:hover { box-shadow: 0 4px 8px 0 rgba(0,0,0,.2); }
 
-.product-image {
-    width: 100%;
-    height: 220px;
-    object-fit: contain; 
-    border-bottom: 1px solid #eee;
-    background-color: white; 
-}
-
-.product-info {
-    padding: 15px;
-}
-
-.product-price {
-    font-size: 24px;
-    font-weight: normal;
-    margin-bottom: 5px;
-}
-
-.installments {
-    font-size: 13px;
-    color: #333;
-    margin-bottom: 5px;
-}
-
-.installments span {
-    color: var(--verde-envio);
-}
-
-.free-shipping {
-    color: var(--verde-envio);
-    font-weight: bold;
-    font-size: 12px;
-    margin-bottom: 10px;
-}
-
-.product-title {
-    font-size: 14px;
-    color: #666;
-    line-height: 1.3;
-    font-weight: normal;
-}
-
-
-@media (max-width: 768px) {
-    .main-container {
-        grid-template-columns: 1fr;
-    }
-    .sidebar {
-        display: none;
-    }
-    .header-container {
-        flex-direction: column;
-        gap: 10px;
-    }
-}
+/* Carrusel de Imágenes */
 .carousel-container {
     position: relative;
     width: 100%;
@@ -188,92 +146,85 @@ header {
 }
 
 .carousel-container img {
-    width: 100%;
-    height: 100%;
+    width: 100%; height: 100%;
     object-fit: contain; 
 }
 
 .carousel-btn {
     position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
+    top: 50%; transform: translateY(-50%);
     background-color: rgba(255, 255, 255, 0.9);
-    border: none;
-    border-radius: 50%;
-    width: 32px;
-    height: 32px;
-    font-size: 14px;
-    cursor: pointer;
-    display: none; 
-    align-items: center;
-    justify-content: center;
+    border: none; border-radius: 50%;
+    width: 32px; height: 32px;
+    font-size: 14px; cursor: pointer;
+    display: none; align-items: center; justify-content: center;
     box-shadow: 0 2px 4px rgba(0,0,0,0.2);
     color: var(--azul-link);
     z-index: 10;
 }
-.product-card:hover .carousel-btn {
-    display: flex;
-}
 
-.carousel-btn:hover {
-    background-color: white;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
-}
-
+.product-card:hover .carousel-btn { display: flex; }
+.carousel-btn:hover { background-color: white; box-shadow: 0 2px 6px rgba(0,0,0,0.3); }
 .carousel-btn.prev { left: 10px; }
 .carousel-btn.next { right: 10px; }
 
-.triptico-container {
-    display: flex;
-    width: 100%;
-    height: calc(100vh - 70px); 
-    overflow: hidden;
+/* Info de Producto, Botones y Tallas */
+.product-info { padding: 15px; display: flex; flex-direction: column; flex-grow: 1;}
+.product-price { font-size: 24px; font-weight: normal; margin-bottom: 5px; }
+.free-shipping { color: var(--verde-envio); font-weight: bold; font-size: 12px; margin-bottom: 10px; }
+.product-title { font-size: 14px; color: #666; line-height: 1.3; font-weight: normal; margin-bottom: auto;}
+
+.selector-talla {
+    width: 100%; padding: 5px; margin-top: 10px;
+    border: 1px solid #ccc; border-radius: 4px;
 }
 
-.marca-columna {
-    flex: 1; /* Las 3 columnas toman el mismo ancho inicial */
-    background-size: cover;
-    background-position: center;
-    cursor: pointer;
-    position: relative;
-    transition: flex 0.4s cubic-bezier(0.25, 0.8, 0.25, 1); /* Animación súper suave al expandirse */
+.btn-agregar {
+    width: 100%; background-color: var(--azul-link); color: white;
+    border: none; padding: 10px; margin-top: 10px;
+    border-radius: 4px; cursor: pointer; font-weight: bold;
+    transition: background-color 0.2s;
+}
+.btn-agregar:hover { background-color: #2968c8; }
+
+/* --- ESTILOS DEL CARRITO MODAL --- */
+.cart-icon {
+    font-size: 24px; cursor: pointer; position: relative; color: white;
 }
 
-/* El efecto "Acordeón": la columna hovered crece, las demás se encogen solas */
-.marca-columna:hover {
-    flex: 1.5; 
+#cart-count {
+    position: absolute; top: -8px; right: -10px;
+    background-color: red; color: white; border-radius: 50%;
+    padding: 2px 6px; font-size: 12px; font-weight: bold;
 }
 
-/* Capa oscura sobre la imagen para que el texto resalte */
-.overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.6); 
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: background-color 0.4s ease;
+#carrito-modal {
+    position: fixed; top: 0; right: -350px; 
+    width: 320px; height: 100vh;
+    background-color: white; box-shadow: -4px 0 10px rgba(0,0,0,0.2);
+    transition: right 0.3s ease; z-index: 1000;
+    display: flex; flex-direction: column; padding: 20px; color: black;
 }
 
-/* Al pasar el ratón, la capa oscura se aclara para revelar bien la foto */
-.marca-columna:hover .overlay {
-    background-color: rgba(0, 0, 0, 0.2); 
+#carrito-modal.carrito-visible { right: 0; }
+.carrito-header {
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 2px solid #eee; padding-bottom: 10px; margin-bottom: 10px;
 }
 
-/* Estilo de los títulos (NIKE, ADIDAS, PUMA) */
-.overlay h2 {
-    color: white;
-    font-size: 50px;
-    font-weight: bold;
-    letter-spacing: 8px;
-    text-shadow: 2px 4px 10px rgba(0,0,0,0.8); /* Sombra para que se lea en cualquier fondo */
-    margin: 0;
-    pointer-events: none; /* Evita que el texto interfiera con el hover del fondo */
+#carrito-items { flex-grow: 1; overflow-y: auto; }
+.carrito-item {
+    display: flex; gap: 10px; margin-bottom: 15px;
+    border-bottom: 1px solid #eee; padding-bottom: 10px;
 }
+.carrito-item-info h4 { font-size: 12px; margin-bottom: 5px; color: #333;}
+.carrito-item-info p { font-size: 12px; color: #666; margin-bottom: 5px;}
 
-.btn-nike { background-color: #000000; color: #ffffff; }
-.btn-adidas { background-color: #0051ba; color: #ffffff; }
-.btn-puma { background-color: #e00000; color: #ffffff; }
+.controles-cantidad button {
+    background-color: #eee; border: none; padding: 2px 8px;
+    cursor: pointer; border-radius: 4px; font-weight: bold;
+}
+.carrito-total {
+    font-size: 18px; font-weight: bold; text-align: right;
+    margin-top: 10px; border-top: 2px solid #333; padding-top: 10px;
+}

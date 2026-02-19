@@ -198,28 +198,26 @@ const baseDatosTenis = [
         ]
     }
 ];
-
-// Objeto para llevar la cuenta de en qué foto va cada producto
+// --- RENDERIZADO Y CARRUSEL ---
 const estadoCarrusel = {};
-
 const contenedorCatalogo = document.getElementById('catalogo-productos');
 
-// Función para pintar los productos
 function renderizarProductos(productos) {
     contenedorCatalogo.innerHTML = '';
 
+    if(productos.length === 0) {
+        contenedorCatalogo.innerHTML = '<h2>No se encontraron tenis con esa búsqueda.</h2>';
+        return;
+    }
+
     productos.forEach(producto => {
-        // Al cargar, decimos que cada producto empieza en su foto 0 (la primera)
         estadoCarrusel[producto.id] = 0;
 
         const tarjetaHTML = `
-            <a href="#" class="product-card" data-marca="${producto.marca}">
-                
+            <div class="product-card" data-marca="${producto.marca}">
                 <div class="carousel-container">
                     <button class="carousel-btn prev" onclick="cambiarFoto(${producto.id}, -1, event)">&#10094;</button>
-                    
                     <img src="${producto.imagenes[0]}" alt="${producto.modelo}" class="product-image" id="img-${producto.id}">
-                    
                     <button class="carousel-btn next" onclick="cambiarFoto(${producto.id}, 1, event)">&#10095;</button>
                 </div>
 
@@ -227,105 +225,176 @@ function renderizarProductos(productos) {
                     <h3 class="product-price">$ ${producto.precio.toLocaleString('es-MX')}</h3>
                     <p class="free-shipping">Envío gratis</p>
                     <h4 class="product-title">${producto.modelo}</h4>
+                    
+                    <select id="talla-${producto.id}" class="selector-talla" onclick="event.stopPropagation()">
+                        <option value="25.0">25.0 MX</option>
+                        <option value="26.0">26.0 MX</option>
+                        <option value="27.0">27.0 MX</option>
+                        <option value="28.0">28.0 MX</option>
+                        <option value="29.0">29.0 MX</option>
+                    </select>
+
+                    <button class="btn-agregar" onclick="agregarAlCarrito(${producto.id}, event)">Agregar al carrito</button>
                 </div>
-            </a>
+            </div>
         `;
-        
         contenedorCatalogo.innerHTML += tarjetaHTML;
     });
 }
 
-// Función global para cambiar la foto al hacer clic
 window.cambiarFoto = function(idProducto, direccion, evento) {
-    // Evita que al dar clic en la flecha, la página salte hacia arriba o abra un link
     evento.preventDefault(); 
-
-    // Buscamos el producto correspondiente
+    evento.stopPropagation();
     const producto = baseDatosTenis.find(p => p.id === idProducto);
-    
-    // Calculamos la nueva foto
-    let indiceActual = estadoCarrusel[idProducto];
-    indiceActual = indiceActual + direccion;
+    let indiceActual = estadoCarrusel[idProducto] + direccion;
 
-    // Lógica para que el carrusel sea infinito (si pasa de la última, vuelve a la primera)
-    if (indiceActual >= producto.imagenes.length) {
-        indiceActual = 0;
-    } else if (indiceActual < 0) {
-        indiceActual = producto.imagenes.length - 1;
-    }
+    if (indiceActual >= producto.imagenes.length) indiceActual = 0;
+    else if (indiceActual < 0) indiceActual = producto.imagenes.length - 1;
 
-    // Guardamos el nuevo índice
     estadoCarrusel[idProducto] = indiceActual;
-
-    // Cambiamos el link de la imagen en el HTML
-    const imagenElemento = document.getElementById(`img-${idProducto}`);
-    imagenElemento.src = producto.imagenes[indiceActual];
+    document.getElementById(`img-${idProducto}`).src = producto.imagenes[indiceActual];
 };
 
-// Arrancamos el programa
-renderizarProductos(baseDatosTenis);
-// --- LÓGICA DE MULTIMARCA Y COLORES ---
-
-// 1. Diccionario de colores para cada marca
-// 1. Diccionario de colores para cada marca
+// --- MULTIMARCA Y COLORES ---
 const estilosMarcas = {
-    nike: {
-        colorHeader: '#000000', 
-        colorFondo: '#f4f4f4',  
-        colorTextoLogo: '#ffffff' 
-    },
-    adidas: {
-        colorHeader: '#0051ba', 
-        colorFondo: '#e8f0fe',  
-        colorTextoLogo: '#ffffff'
-    },
-    puma: {
-        colorHeader: '#e00000', 
-        colorFondo: '#fde8e8',  
-        colorTextoLogo: '#ffffff'
-    },
-    inicio: {
-        colorHeader: '#000000', // <-- Aquí matamos el amarillo y ponemos negro
-        colorFondo: '#ebebeb',
-        colorTextoLogo: '#ffffff' // <-- Cambiamos el logo a blanco para que se lea en el negro
-    }
+    nike: { colorHeader: '#000000', colorFondo: '#f4f4f4', colorTextoLogo: '#ffffff' },
+    adidas: { colorHeader: '#0051ba', colorFondo: '#e8f0fe', colorTextoLogo: '#ffffff' },
+    puma: { colorHeader: '#e00000', colorFondo: '#fde8e8', colorTextoLogo: '#ffffff' },
+    inicio: { colorHeader: '#000000', colorFondo: '#ebebeb', colorTextoLogo: '#ffffff' }
 };
 
-// 2. Función que se ejecuta al hacer clic en una marca
-function irAMarca(marcaSeleccionada) {
-    // A. Ocultar menú de marcas y mostrar catálogo
+window.irAMarca = function(marcaSeleccionada) {
     document.getElementById('pantalla-marcas').style.display = 'none';
-    document.getElementById('pantalla-catalogo').style.display = 'grid'; // 'grid' porque así lo diseñamos en CSS
+    document.getElementById('pantalla-catalogo').style.display = 'grid'; 
     document.getElementById('btn-volver').style.display = 'block';
 
-    // B. Cambiar los colores de la página (Variables CSS)
     const root = document.documentElement;
-    const estilo = estilosMarcas[marcaSeleccionada];
+    const estilo = estilosMarcas[marcaSeleccionada] || estilosMarcas.inicio;
     
     root.style.setProperty('--amarillo-meli', estilo.colorHeader);
     root.style.setProperty('--fondo-gris', estilo.colorFondo);
     document.querySelector('.logo').style.color = estilo.colorTextoLogo;
 
-    // C. Filtrar la base de datos para mostrar SOLO los tenis de esa marca
     const tenisFiltrados = baseDatosTenis.filter(producto => producto.marca === marcaSeleccionada);
-    
-    // Volvemos a usar la función que ya tenías para pintar las tarjetas, pero solo con los filtrados
     renderizarProductos(tenisFiltrados);
-}
+};
 
-// 3. Función para regresar al menú principal
-// 3. Función para regresar al menú principal
 window.volverAlInicio = function() {
-    // A. Mostrar menú (COMO FLEX, NO COMO BLOCK), ocultar catálogo
-    document.getElementById('pantalla-marcas').style.display = 'flex'; // <--- ¡AQUÍ ESTÁ LA MAGIA!
+    document.getElementById('pantalla-marcas').style.display = 'flex';
     document.getElementById('pantalla-catalogo').style.display = 'none';
     document.getElementById('btn-volver').style.display = 'none';
+    document.getElementById('buscador-input').value = ''; // Limpiar buscador
 
-    // B. Restaurar colores originales
     const root = document.documentElement;
     const estilo = estilosMarcas.inicio;
-    
-    root.style.setProperty('--negro', estilo.colorHeader);
+    root.style.setProperty('--amarillo-meli', estilo.colorHeader);
     root.style.setProperty('--fondo-gris', estilo.colorFondo);
     document.querySelector('.logo').style.color = estilo.colorTextoLogo;
 };
+
+// --- BARRA DE BÚSQUEDA ---
+const inputBuscador = document.getElementById('buscador-input');
+
+inputBuscador.addEventListener('input', (evento) => {
+    const textoBusqueda = evento.target.value.toLowerCase();
+    
+    // Si escribe algo, ocultamos el inicio y mostramos catálogo
+    if (textoBusqueda.length > 0) {
+        document.getElementById('pantalla-marcas').style.display = 'none';
+        document.getElementById('pantalla-catalogo').style.display = 'grid';
+        document.getElementById('btn-volver').style.display = 'block';
+
+        const tenisFiltrados = baseDatosTenis.filter(producto => 
+            producto.modelo.toLowerCase().includes(textoBusqueda) || 
+            producto.marca.toLowerCase().includes(textoBusqueda)
+        );
+        renderizarProductos(tenisFiltrados);
+    } else {
+        // Si borra el texto, lo regresamos al inicio
+        volverAlInicio();
+    }
+});
+
+
+// --- LÓGICA DEL CARRITO DE COMPRAS ---
+let carrito = [];
+
+window.toggleCarrito = function() {
+    document.getElementById('carrito-modal').classList.toggle('carrito-visible');
+};
+
+window.agregarAlCarrito = function(idProducto, evento) {
+    evento.preventDefault(); 
+    evento.stopPropagation();
+    
+    const tallaSeleccionada = document.getElementById(`talla-${idProducto}`).value;
+    const producto = baseDatosTenis.find(p => p.id === idProducto);
+    const itemExistente = carrito.find(item => item.id === idProducto && item.talla === tallaSeleccionada);
+
+    if (itemExistente) {
+        itemExistente.cantidad += 1; 
+    } else {
+        carrito.push({
+            id: producto.id,
+            modelo: producto.modelo,
+            precio: producto.precio,
+            imagen: producto.imagenes[0],
+            talla: tallaSeleccionada,
+            cantidad: 1
+        });
+    }
+    
+    actualizarCarritoUI();
+    
+    const boton = evento.target;
+    boton.innerText = "¡Agregado!";
+    boton.style.backgroundColor = "#00a650";
+    setTimeout(() => {
+        boton.innerText = "Agregar al carrito";
+        boton.style.backgroundColor = "var(--azul-link)";
+    }, 1000);
+};
+
+window.modificarCantidad = function(idProducto, talla, cambio) {
+    const item = carrito.find(i => i.id === idProducto && i.talla === talla);
+    
+    if (item) {
+        item.cantidad += cambio;
+        if (item.cantidad <= 0) {
+            carrito = carrito.filter(i => !(i.id === idProducto && i.talla === talla));
+        }
+    }
+    actualizarCarritoUI();
+};
+
+function actualizarCarritoUI() {
+    const contenedorItems = document.getElementById('carrito-items');
+    contenedorItems.innerHTML = ''; 
+    
+    let precioTotal = 0;
+    let totalItems = 0;
+
+    carrito.forEach(item => {
+        precioTotal += item.precio * item.cantidad;
+        totalItems += item.cantidad;
+
+        contenedorItems.innerHTML += `
+            <div class="carrito-item">
+                <img src="${item.imagen}" style="width: 60px; height: 60px; object-fit: contain;">
+                <div class="carrito-item-info">
+                    <h4>${item.modelo}</h4>
+                    <p>Talla: ${item.talla} MX</p>
+                    <p><strong>$${(item.precio * item.cantidad).toLocaleString('es-MX')}</strong></p>
+                    <div class="controles-cantidad">
+                        <button onclick="modificarCantidad(${item.id}, '${item.talla}', -1)">-</button>
+                        <span>${item.cantidad}</span>
+                        <button onclick="modificarCantidad(${item.id}, '${item.talla}', 1)">+</button>
+                    </div>
+                </div>
+            </div>
+        `;
+    });
+
+    document.getElementById('cart-count').innerText = totalItems;
+    document.getElementById('carrito-total-precio').innerText = precioTotal.toLocaleString('es-MX');
+}
