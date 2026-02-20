@@ -15,6 +15,10 @@
 
 body {
     background-color: var(--fondo-gris);
+    background-image: var(--imagen-fondo);
+    background-size: cover; 
+    background-attachment: fixed; 
+    background-position: center;
     color: var(--texto-principal);
 }
 

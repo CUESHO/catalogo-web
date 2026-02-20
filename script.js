@@ -257,10 +257,30 @@ window.cambiarFoto = function(idProducto, direccion, evento) {
 
 // --- MULTIMARCA Y COLORES ---
 const estilosMarcas = {
-    nike: { colorHeader: '#000000', colorFondo: '#f4f4f4', colorTextoLogo: '#ffffff' },
-    adidas: { colorHeader: '#0051ba', colorFondo: '#e8f0fe', colorTextoLogo: '#ffffff' },
-    puma: { colorHeader: '#e00000', colorFondo: '#fde8e8', colorTextoLogo: '#ffffff' },
-    inicio: { colorHeader: '#000000', colorFondo: '#ebebeb', colorTextoLogo: '#ffffff' }
+    nike: { 
+        colorHeader: '#000000', 
+        colorFondo: '#111111', 
+        imagenFondo: "url('https://imgs.search.brave.com/yTsB3gQkZQUZm1Z2K-0NFzCShZ4AVfqvS3B5uHfSudg/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pbWFn/ZXMudW5zcGxhc2gu/Y29tL3Bob3RvLTE2/OTg2NTMyMjM1OTAt/YTgxNTEzZjk1ZjRm/P2ZtPWpwZyZxPTYw/Jnc9MzAwMCZpeGxp/Yj1yYi00LjEuMCZp/eGlkPU0zd3hNakEz/ZkRCOE1IeHpaV0Z5/WTJoOE1UTjhmR0Z1/ZFc1amFXOGxNakJr/WlNVeU1HNXBhMlY4/Wlc1OE1IeDhNSHg4/ZkRBPQ')", // <--- IMAGEN DE FONDO NIKE
+        colorTextoLogo: '#ffffff' 
+    },
+    adidas: { 
+        colorHeader: '#068a6d', 
+        colorFondo: '#c7c8c9',
+        imagenFondo: "url('https://imgs.search.brave.com/FerzTuE1LcsqDvq-3u5p3CDqdMztLbD9t7NGzGHj4o4/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly90aHVt/YnMuZHJlYW1zdGlt/ZS5jb20vYi9hZGlk/YXMtbG9nby1pY29u/LXBhcGVyLXRleHR1/cmUtc3RhbXAtYWct/Z2VybWFuLW11bHRp/bmF0aW9uYWwtY29y/cG9yYXRpb24tZm91/bmRlZC1oZWFkcXVh/cnRlcmVkLWhlcnpv/Z2VuYXVyYWNoLWdl/cm1hbnktMjA1Njg1/NTM1LmpwZw')",
+        colorTextoLogo: '#ffffff' 
+    },
+    puma: { 
+        colorHeader: '#8f0404', 
+        colorFondo: '#8a8a8a',
+        imagenFondo: "url('https://imgs.search.brave.com/faqnQuwOVou_hyLMMtBVqQzsrwo0RjWLvSWePPqjMYE/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly90aHVt/YnMuZHJlYW1zdGlt/ZS5jb20vYi9sb2dv/dGlwby1kZWwtcHVt/YS0zMTM1ODE0MC5q/cGc')",
+        colorTextoLogo: '#ffffff' 
+    },
+    inicio: { 
+        colorHeader: '#000000', 
+        colorFondo: '#ebebeb',
+        imagenFondo: "none", // El menú de inicio no lleva imagen, solo el tríptico
+        colorTextoLogo: '#ffffff' 
+    }
 };
 
 window.irAMarca = function(marcaSeleccionada) {
@@ -273,6 +293,8 @@ window.irAMarca = function(marcaSeleccionada) {
     
     root.style.setProperty('--amarillo-meli', estilo.colorHeader);
     root.style.setProperty('--fondo-gris', estilo.colorFondo);
+    // Le inyectamos la imagen al CSS
+    root.style.setProperty('--imagen-fondo', estilo.imagenFondo);
     document.querySelector('.logo').style.color = estilo.colorTextoLogo;
 
     const tenisFiltrados = baseDatosTenis.filter(producto => producto.marca === marcaSeleccionada);
@@ -283,15 +305,17 @@ window.volverAlInicio = function() {
     document.getElementById('pantalla-marcas').style.display = 'flex';
     document.getElementById('pantalla-catalogo').style.display = 'none';
     document.getElementById('btn-volver').style.display = 'none';
-    document.getElementById('buscador-input').value = ''; // Limpiar buscador
+    document.getElementById('buscador-input').value = ''; 
 
     const root = document.documentElement;
     const estilo = estilosMarcas.inicio;
+    
     root.style.setProperty('--amarillo-meli', estilo.colorHeader);
     root.style.setProperty('--fondo-gris', estilo.colorFondo);
+    // Limpiamos la imagen al volver al inicio
+    root.style.setProperty('--imagen-fondo', estilo.imagenFondo);
     document.querySelector('.logo').style.color = estilo.colorTextoLogo;
 };
-
 // --- BARRA DE BÚSQUEDA ---
 const inputBuscador = document.getElementById('buscador-input');
 
